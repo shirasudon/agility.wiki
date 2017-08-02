@@ -4,11 +4,13 @@
 
 ```
 action: "USER_CONNECT"
+user_id:
 ```
 - ユーザー切断時
 
 ```
 action: "USER_DISCONNECT"
+user_id
 ```
 
 - ルーム作成時
@@ -30,18 +32,41 @@ action: "READ"
 
 ```
 action: "TYPE_START"
+room_id:
+sender_id:
 ```
 
 - 入力終了時
 
 ```
 action: "TYPE_END"
-```
-
-- メッセージ受信時
-
-```
-action: "MESSAGE_RECEIVE"
 room_id: 
 sender_id: 
+```
+
+- メッセージ送受信
+
+```
+action: "CHAT_MESSAGE"
+room_id: 
+sender_id: 
+content: 
+```
+
+# クライアント→サーバー
+
+- ルーム入室
+
+```
+action: "ENTER_ROOM"
+room_id: 
+sender_id:
+```
+
+- ルーム退出
+
+```
+action: "EXIT_ROOM"
+room_id: 
+sender_id:
 ```
